@@ -47,7 +47,9 @@
       </thead>
       <tbody>
         <tr v-for="row in rows" :key="String(row.id)" :data-testid="`row-${row.id}`" :data-status="String(row.status)">
-          <td v-for="column in meta.fields" :key="column">{{ row[column] ?? '—' }}</td>
+          <td v-for="column in meta.fields" :key="column">
+            <span class="cell-text" :title="cellTitle(row[column])">{{ cellPreview(row[column]) }}</span>
+          </td>
           <td>{{ row.status }}</td>
           <td class="row-actions">
             <button
@@ -133,6 +135,18 @@ const statusSummary = computed(() =>
 function resetFilters() {
   filters.value = {}
   void reload()
+}
+
+// 通用表格对超长字段做折叠截断，避免数万字单元格把行高撑到数十万像素；
+// 完整内容由专用的原文参照/审校工作台按段展开。
+function cellTitle(value: unknown): string {
+  return value === null || value === undefined ? '' : String(value)
+}
+
+function cellPreview(value: unknown): string {
+  if (value === null || value === undefined || value === '') return '—'
+  const text = String(value)
+  return text.length > 120 ? `${text.slice(0, 120)}……` : text
 }
 
 async function exportRows() {

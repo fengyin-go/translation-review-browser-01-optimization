@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.triage_feature import router as feature_router
 from app.config import settings
 from app.routers import ROUTERS
+from app.routers.source_review import router as source_review_router
 from app.store import store
 
 app = FastAPI(title="AI 翻译质量核验台", version="1.0.0")
@@ -38,5 +39,7 @@ def overview() -> dict[str, object]:
 # 资源路由含 /api/{module}，必须放在 health / overview 之后注册，
 # 否则固定路径会被动态路径抢先匹配。
 app.include_router(feature_router)
+# 原文参照句段核对工作台（长文懒加载、句段确认、换版对账、审校待办）。
+app.include_router(source_review_router)
 for module in ROUTERS:
     app.include_router(module.router)

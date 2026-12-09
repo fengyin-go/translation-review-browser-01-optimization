@@ -190,6 +190,15 @@ h2 {
 .table-scroll td {
   min-width: 7em;
 }
+/* 超长单元格折叠为单行省略，防止长原文把记录行撑到数十万像素 */
+.data-table .cell-text {
+  display: inline-block;
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
 .row-actions {
   flex-wrap: wrap;
 }
